@@ -46,6 +46,54 @@ python scripts/download_model.py
 docker compose up --build
 ```
 
+## 5. Docker Compose Setup (Recommended)
+
+### Requirements
+- Docker Desktop on Windows or Docker Engine with Docker Compose.
+- Internet connection for the first startup.
+- Sufficient free disk space for the speech models.
+
+### Start the complete application
+
+From the project root, run:
+
+```bash
+docker compose up --build
+```
+
+On the first startup, Docker automatically downloads the required local speech models:
+
+1. **Whisper:** `Systran/faster-whisper-small` for speech-to-text.
+2. **Telugu Piper:** `te_IN-venkatesh-medium` for voice responses.
+3. **Malayalam Piper:** `ml_IN-arjun-medium` for voice responses.
+
+The `model-setup` service downloads and verifies all three models before the backend starts. The frontend starts after the backend becomes healthy.
+
+No API keys, paid AI services, or `.env` file are required.
+
+Downloaded models are stored locally in the `models/` directory and are excluded from GitHub. They are reused on subsequent startups.
+
+### Access JanVoice
+
+- Frontend: http://localhost:3000
+- Backend health: http://localhost:8000/health
+
+### Stop the application
+
+```bash
+docker compose down
+```
+
+### Troubleshooting model downloads
+
+To inspect model setup logs:
+
+```bash
+docker compose logs model-setup
+```
+
+If a model download fails because of an internet or connection issue, resolve it and run Docker Compose again.
+
 ## 6. Running Tests
 Backend:
 ```powershell

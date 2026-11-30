@@ -1,4 +1,17 @@
+
 services:
+  model-setup:
+    image: python:3.11-slim
+    working_dir: /workspace
+    volumes:
+      - ./scripts:/workspace/scripts:ro
+      - ./models:/workspace/models
+    command: >
+      sh -c "python -m pip install --no-cache-dir huggingface-hub==0.28.1 &&
+             python scripts/download_model.py &&
+             python scripts/download_tts_models.py"
+    restart: "no"
+
   backend:
     build:
       context: ./backend
@@ -9,6 +22,9 @@ services:
       - ./data:/app/data
     environment:
       - JANVOICE_CORS_ORIGINS=["http://localhost:3000","http://127.0.0.1:3000"]
+    depends_on:
+      model-setup:
+        condition: service_completed_successfully
     restart: unless-stopped
 
   frontend:
