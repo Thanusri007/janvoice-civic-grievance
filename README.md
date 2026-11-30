@@ -28,14 +28,18 @@ Browser (Next.js + React + MediaRecorder + optional SpeechSynthesis)
 4. Tamil (`ta` — தமிழ்)
 5. Malayalam (`ml` — മലയാളം)
 
+
 ## 4. Quick Start (Windows PowerShell)
+
+Open PowerShell in the JanVoice project root folder, then run:
+
 ```powershell
-cd C:\Users\graje\.gemini\antigravity\scratch\JanVoice_Rebuild
 .\scripts\setup.ps1
 .\scripts\start.ps1
 ```
-Open **http://localhost:3000** in Chrome or Edge.
-To stop:
+
+Open http://localhost:3000 in Chrome or Edge. To stop:
+
 ```powershell
 .\scripts\stop.ps1
 ```
