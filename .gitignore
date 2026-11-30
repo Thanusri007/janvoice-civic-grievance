@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# Local data, models, and recordings
+models/
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.pids.json
+*.wav
+*.webm
+
+# Secrets (none used, but never commit if created)
+.env
+.env.*
+!.env.example
