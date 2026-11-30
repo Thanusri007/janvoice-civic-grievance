@@ -35,6 +35,7 @@ Open PowerShell in the JanVoice project root folder, then run:
 
 ```powershell
 .\scripts\setup.ps1
+.\backend\.venv\Scripts\python.exe .\scripts\download_tts_models.py
 .\scripts\start.ps1
 ```
 
