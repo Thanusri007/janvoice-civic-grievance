@@ -40,12 +40,6 @@ To stop:
 .\scripts\stop.ps1
 ```
 
-## 5. Docker Compose (Optional)
-```powershell
-python scripts/download_model.py
-docker compose up --build
-```
-
 ## 5. Docker Compose Setup (Recommended)
 
 ### Requirements
